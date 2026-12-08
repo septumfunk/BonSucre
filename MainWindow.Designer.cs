@@ -37,6 +37,7 @@
             custLabel = new Label();
             custCombo = new ComboBox();
             dbGroup = new GroupBox();
+            viewReviews = new Button();
             addDessert = new Button();
             addCust = new Button();
             exitButton = new Button();
@@ -124,18 +125,29 @@
             // 
             // dbGroup
             // 
+            dbGroup.Controls.Add(viewReviews);
             dbGroup.Controls.Add(addDessert);
             dbGroup.Controls.Add(addCust);
             dbGroup.Location = new Point(479, 12);
             dbGroup.Name = "dbGroup";
-            dbGroup.Size = new Size(265, 195);
+            dbGroup.Size = new Size(265, 255);
             dbGroup.TabIndex = 8;
             dbGroup.TabStop = false;
             dbGroup.Text = "Database";
             // 
+            // viewReviews
+            // 
+            viewReviews.Location = new Point(24, 185);
+            viewReviews.Name = "viewReviews";
+            viewReviews.Size = new Size(219, 39);
+            viewReviews.TabIndex = 11;
+            viewReviews.Text = "View Reviews";
+            viewReviews.UseVisualStyleBackColor = true;
+            viewReviews.Click += viewReviews_Click;
+            // 
             // addDessert
             // 
-            addDessert.Location = new Point(24, 122);
+            addDessert.Location = new Point(24, 119);
             addDessert.Name = "addDessert";
             addDessert.Size = new Size(219, 40);
             addDessert.TabIndex = 10;
@@ -161,6 +173,7 @@
             exitButton.TabIndex = 9;
             exitButton.Text = "Exit";
             exitButton.UseVisualStyleBackColor = true;
+            exitButton.Click += exitButton_Click;
             // 
             // MainWindow
             // 
@@ -191,6 +204,7 @@
         private GroupBox dbGroup;
         private Button addCust;
         private Button addDessert;
+        private Button viewReviews;
         private Button exitButton;
     }
 }

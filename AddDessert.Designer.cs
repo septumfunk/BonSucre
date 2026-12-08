@@ -36,6 +36,7 @@
             nameBox = new TextBox();
             nameLabel = new Label();
             dessertSubmit = new Button();
+            deleteButton = new Button();
             existingEntry = new ComboBox();
             existingLabel = new Label();
             dessertGroup.SuspendLayout();
@@ -112,9 +113,9 @@
             // 
             // dessertSubmit
             // 
-            dessertSubmit.Location = new Point(130, 366);
+            dessertSubmit.Location = new Point(12, 366);
             dessertSubmit.Name = "dessertSubmit";
-            dessertSubmit.Size = new Size(254, 67);
+            dessertSubmit.Size = new Size(230, 67);
             dessertSubmit.TabIndex = 0;
             dessertSubmit.Text = "Submit";
             dessertSubmit.UseVisualStyleBackColor = true;
@@ -122,11 +123,13 @@
             // 
             // existingEntry
             // 
+            existingEntry.DropDownStyle = ComboBoxStyle.DropDownList;
             existingEntry.FormattingEnabled = true;
             existingEntry.Location = new Point(181, 18);
             existingEntry.Name = "existingEntry";
             existingEntry.Size = new Size(287, 40);
             existingEntry.TabIndex = 1;
+            existingEntry.SelectedIndexChanged += existingEntry_SelectedIndexChanged;
             // 
             // existingLabel
             // 
@@ -138,6 +141,16 @@
             existingLabel.Text = "Existing";
             existingLabel.TextAlign = ContentAlignment.MiddleRight;
             // 
+            // deleteButton
+            // 
+            deleteButton.Location = new Point(250, 366);
+            deleteButton.Name = "deleteButton";
+            deleteButton.Size = new Size(246, 67);
+            deleteButton.TabIndex = 9;
+            deleteButton.Text = "Delete";
+            deleteButton.UseVisualStyleBackColor = true;
+            deleteButton.Click += deleteButton_Click;
+            // 
             // AddDessert
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
@@ -145,6 +158,7 @@
             ClientSize = new Size(508, 445);
             Controls.Add(existingLabel);
             Controls.Add(existingEntry);
+            Controls.Add(deleteButton);
             Controls.Add(dessertSubmit);
             Controls.Add(dessertGroup);
             Name = "AddDessert";
@@ -166,6 +180,7 @@
         private TextBox categBox;
         private Label categLabel;
         private ComboBox existingEntry;
+        private Button deleteButton;
         private Label existingLabel;
     }
 }

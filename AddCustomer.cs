@@ -13,6 +13,41 @@ namespace BonSucre
         public AddCustomer()
         {
             InitializeComponent();
+            Load += (s, e) => LoadExisting();
+        }
+
+        private void LoadExisting()
+        {
+            var items = CustomerDB.GetAllCustomers();
+            items.Insert(0, new Customer { Name = "(New customer)" });
+            existingEntry.DataSource = items;
+            existingEntry.DisplayMember = nameof(Customer.Name);
+        }
+
+        private void existingEntry_SelectedIndexChanged(object? sender, EventArgs e)
+        {
+            if (existingEntry.SelectedItem is not Customer x)
+                return;
+            bool isNew = x.CustomerId == 0;
+            nameBox.Text = isNew ? "" : x.Name;
+            emailBox.Text = isNew ? "" : x.Email;
+            dobMonth.Text = isNew ? "" : x.DateOfBirth.Month.ToString();
+            dobDay.Text = isNew ? "" : x.DateOfBirth.Day.ToString();
+            dobYear.Text = isNew ? "" : x.DateOfBirth.Year.ToString();
+        }
+
+        private void deleteButton_Click(object sender, EventArgs e)
+        {
+            if (existingEntry.SelectedItem is not Customer x || x.CustomerId == 0)
+            {
+                MessageBox.Show("Select an existing customer first.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+            if (MessageBox.Show($"Delete {x.Name} and all of its reviews?", "Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Warning) != DialogResult.Yes)
+                return;
+
+            CustomerDB.DeleteCustomer(x.CustomerId);
+            LoadExisting();
         }
 
         private void custSubmit_Click(object sender, EventArgs e)
@@ -45,30 +80,39 @@ namespace BonSucre
                 return;
             }
 
-            if (CustomerDB.GetAllCustomers().Exists(c => c.Email.Equals(emailBox.Text, StringComparison.OrdinalIgnoreCase)))
+            var selected = (Customer)existingEntry.SelectedItem!;
+            if (CustomerDB.GetAllCustomers().Exists(c => c.Email.Equals(emailBox.Text, StringComparison.OrdinalIgnoreCase)
+                && c.CustomerId != selected.CustomerId))
             {
                 MessageBox.Show("A customer with this email already exists.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            if (!emailBox.Text.Contains('@') || !emailBox.Text.Contains('.'))
+            if (!System.Text.RegularExpressions.Regex.IsMatch(emailBox.Text.Trim(), @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
             {
                 MessageBox.Show("Please enter a valid email address.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
-            CustomerDB.AddCustomer(new Customer
+            var customer = new Customer
             {
+                CustomerId = selected.CustomerId,
                 Name = nameBox.Text,
                 Email = emailBox.Text,
                 DateOfBirth = new DateTime(year, month, day)
-            });
+            };
 
-            MessageBox.Show("Customer added successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            if (selected.CustomerId == 0)
+                CustomerDB.AddCustomer(customer);
+            else
+                CustomerDB.UpdateCustomer(customer);
+
+            MessageBox.Show(selected.CustomerId == 0 ? "Customer added successfully!" : "Customer updated successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
             nameBox.Clear();
             emailBox.Clear();
             dobMonth.Clear();
             dobDay.Clear();
             dobYear.Clear();
+            LoadExisting();
         }
     }
 }

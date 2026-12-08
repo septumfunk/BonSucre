@@ -1,4 +1,4 @@
-namespace BonSucre
+﻿namespace BonSucre
 {
     public partial class MainWindow : Form
     {
@@ -26,11 +26,17 @@ namespace BonSucre
                 || dessertCombo.SelectedItem is not Dessert dessert)
                 return;
 
+            if (!int.TryParse(reviewBox.Text, out int score) || score < 1 || score > 5)
+            {
+                MessageBox.Show("Score must be a whole number from 1 to 5.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
             ReviewDB.AddReview(new Review
             {
                 CustomerId = customer.CustomerId,
                 DessertId = dessert.DessertId,
-                Score = int.Parse(reviewBox.Text),
+                Score = score,
             });
             reviewBox.Clear();
             MessageBox.Show("Review added successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
@@ -41,6 +47,12 @@ namespace BonSucre
             new AddCustomer().ShowDialog();
             LoadCombos();
         }
+
+        private void viewReviews_Click(object sender, EventArgs e)
+            => new ReviewDisplay().ShowDialog();
+
+        private void exitButton_Click(object sender, EventArgs e)
+            => Close();
 
         private void addDessert_Click(object sender, EventArgs e)
         {

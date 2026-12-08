@@ -38,6 +38,7 @@
             nameBox = new TextBox();
             nameLabel = new Label();
             custSubmit = new Button();
+            deleteButton = new Button();
             existingLabel = new Label();
             existingEntry = new ComboBox();
             custGroup.SuspendLayout();
@@ -132,9 +133,9 @@
             // 
             // custSubmit
             // 
-            custSubmit.Location = new Point(128, 364);
+            custSubmit.Location = new Point(12, 364);
             custSubmit.Name = "custSubmit";
-            custSubmit.Size = new Size(254, 67);
+            custSubmit.Size = new Size(230, 67);
             custSubmit.TabIndex = 0;
             custSubmit.Text = "Submit";
             custSubmit.UseVisualStyleBackColor = true;
@@ -152,11 +153,23 @@
             // 
             // existingEntry
             // 
+            existingEntry.DropDownStyle = ComboBoxStyle.DropDownList;
             existingEntry.FormattingEnabled = true;
             existingEntry.Location = new Point(195, 15);
             existingEntry.Name = "existingEntry";
             existingEntry.Size = new Size(287, 40);
             existingEntry.TabIndex = 7;
+            existingEntry.SelectedIndexChanged += existingEntry_SelectedIndexChanged;
+            // 
+            // deleteButton
+            // 
+            deleteButton.Location = new Point(250, 364);
+            deleteButton.Name = "deleteButton";
+            deleteButton.Size = new Size(250, 67);
+            deleteButton.TabIndex = 9;
+            deleteButton.Text = "Delete";
+            deleteButton.UseVisualStyleBackColor = true;
+            deleteButton.Click += deleteButton_Click;
             // 
             // AddCustomer
             // 
@@ -165,6 +178,7 @@
             ClientSize = new Size(512, 443);
             Controls.Add(existingLabel);
             Controls.Add(existingEntry);
+            Controls.Add(deleteButton);
             Controls.Add(custSubmit);
             Controls.Add(custGroup);
             Name = "AddCustomer";
@@ -189,5 +203,6 @@
         private TextBox dobDay;
         private Label existingLabel;
         private ComboBox existingEntry;
+        private Button deleteButton;
     }
 }

@@ -1,4 +1,4 @@
-namespace BonSucre
+﻿namespace BonSucre
 {
     public class Customer
     {
@@ -22,5 +22,16 @@ namespace BonSucre
         public int CustomerId { get; set; }
         public int DessertId { get; set; }
         public int Score { get; set; }
+    }
+
+    public class ReviewDetail
+    {
+        public int ReviewId { get; set; }
+        public string CustomerName { get; set; } = "";
+        public string DessertName { get; set; } = "";
+        public double Price { get; set; }
+        public int Score { get; set; }
+        public DateTime Date { get; set; }
+        public string Summary => $"{CustomerName} ({Date:d})";
     }
 }

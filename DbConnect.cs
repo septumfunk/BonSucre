@@ -1,4 +1,4 @@
-using Microsoft.Data.SqlClient;
+﻿using Microsoft.Data.SqlClient;
 
 namespace BonSucre
 {
@@ -22,6 +22,29 @@ namespace BonSucre
             cmd.Parameters.AddWithValue("@name", customer.Name);
             cmd.Parameters.AddWithValue("@email", customer.Email);
             cmd.Parameters.AddWithValue("@dob", customer.DateOfBirth);
+            conn.Open();
+            cmd.ExecuteNonQuery();
+        }
+
+        public static void UpdateCustomer(Customer customer)
+        {
+            using var conn = BonSucreDB.GetConnection();
+            using var cmd = new SqlCommand(
+                "UPDATE Customers SET Name = @name, Email = @email, DateOfBirth = @dob WHERE CustomerId = @id", conn);
+            cmd.Parameters.AddWithValue("@id", customer.CustomerId);
+            cmd.Parameters.AddWithValue("@name", customer.Name);
+            cmd.Parameters.AddWithValue("@email", customer.Email);
+            cmd.Parameters.AddWithValue("@dob", customer.DateOfBirth);
+            conn.Open();
+            cmd.ExecuteNonQuery();
+        }
+
+        public static void DeleteCustomer(int customerId)
+        {
+            using var conn = BonSucreDB.GetConnection();
+            using var cmd = new SqlCommand(
+                "DELETE FROM Reviews WHERE CustomerId = @id; DELETE FROM Customers WHERE CustomerId = @id", conn);
+            cmd.Parameters.AddWithValue("@id", customerId);
             conn.Open();
             cmd.ExecuteNonQuery();
         }
@@ -62,6 +85,29 @@ namespace BonSucre
             cmd.ExecuteNonQuery();
         }
 
+        public static void UpdateDessert(Dessert dessert)
+        {
+            using var conn = BonSucreDB.GetConnection();
+            using var cmd = new SqlCommand(
+                "UPDATE Desserts SET Name = @name, Price = @price, Category = @category WHERE DessertId = @id", conn);
+            cmd.Parameters.AddWithValue("@id", dessert.DessertId);
+            cmd.Parameters.AddWithValue("@name", dessert.Name);
+            cmd.Parameters.AddWithValue("@price", dessert.Price);
+            cmd.Parameters.AddWithValue("@category", dessert.Category);
+            conn.Open();
+            cmd.ExecuteNonQuery();
+        }
+
+        public static void DeleteDessert(int dessertId)
+        {
+            using var conn = BonSucreDB.GetConnection();
+            using var cmd = new SqlCommand(
+                "DELETE FROM Reviews WHERE DessertId = @id; DELETE FROM Desserts WHERE DessertId = @id", conn);
+            cmd.Parameters.AddWithValue("@id", dessertId);
+            conn.Open();
+            cmd.ExecuteNonQuery();
+        }
+
         public static List<Dessert> GetAllDesserts()
         {
             var desserts = new List<Dessert>();
@@ -97,6 +143,33 @@ namespace BonSucre
             cmd.Parameters.AddWithValue("@date", DateTime.Today);
             conn.Open();
             cmd.ExecuteNonQuery();
+        }
+
+        public static List<ReviewDetail> GetReviewsForDessert(int dessertId)
+        {
+            var reviews = new List<ReviewDetail>();
+            using var conn = BonSucreDB.GetConnection();
+            using var cmd = new SqlCommand(
+                "SELECT r.ReviewId, c.Name, d.Name, d.Price, r.Score, r.Date FROM Reviews r " +
+                "JOIN Customers c ON c.CustomerId = r.CustomerId " +
+                "JOIN Desserts d ON d.DessertId = r.DessertId " +
+                "WHERE r.DessertId = @id ORDER BY r.Date, r.ReviewId", conn);
+            cmd.Parameters.AddWithValue("@id", dessertId);
+            conn.Open();
+            using var reader = cmd.ExecuteReader();
+            while (reader.Read())
+            {
+                reviews.Add(new ReviewDetail
+                {
+                    ReviewId = reader.GetInt32(0),
+                    CustomerName = reader.GetString(1),
+                    DessertName = reader.GetString(2),
+                    Price = Convert.ToDouble(reader.GetValue(3)),
+                    Score = reader.GetInt32(4),
+                    Date = reader.GetDateTime(5),
+                });
+            }
+            return reviews;
         }
     }
 }
