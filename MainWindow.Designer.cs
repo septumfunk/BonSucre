@@ -29,16 +29,16 @@
         private void InitializeComponent()
         {
             custGroup = new GroupBox();
-            custLabel = new Label();
-            custCombo = new ComboBox();
+            addReview = new Button();
+            reviewBox = new TextBox();
+            reviewLabel = new Label();
             dessertLabel = new Label();
             dessertCombo = new ComboBox();
-            reviewLabel = new Label();
-            reviewBox = new TextBox();
-            addReview = new Button();
+            custLabel = new Label();
+            custCombo = new ComboBox();
             dbGroup = new GroupBox();
-            addCust = new Button();
             addDessert = new Button();
+            addCust = new Button();
             exitButton = new Button();
             custGroup.SuspendLayout();
             dbGroup.SuspendLayout();
@@ -60,23 +60,31 @@
             custGroup.TabStop = false;
             custGroup.Text = "Add Review";
             // 
-            // custLabel
+            // addReview
             // 
-            custLabel.AutoSize = true;
-            custLabel.Location = new Point(41, 60);
-            custLabel.Name = "custLabel";
-            custLabel.Size = new Size(117, 32);
-            custLabel.TabIndex = 1;
-            custLabel.Text = "Customer";
-            custLabel.TextAlign = ContentAlignment.MiddleRight;
+            addReview.Location = new Point(103, 274);
+            addReview.Name = "addReview";
+            addReview.Size = new Size(211, 67);
+            addReview.TabIndex = 7;
+            addReview.Text = "Add Review";
+            addReview.UseVisualStyleBackColor = true;
             // 
-            // custCombo
+            // reviewBox
             // 
-            custCombo.FormattingEnabled = true;
-            custCombo.Location = new Point(173, 57);
-            custCombo.Name = "custCombo";
-            custCombo.Size = new Size(251, 40);
-            custCombo.TabIndex = 0;
+            reviewBox.Location = new Point(173, 185);
+            reviewBox.Name = "reviewBox";
+            reviewBox.Size = new Size(251, 39);
+            reviewBox.TabIndex = 6;
+            // 
+            // reviewLabel
+            // 
+            reviewLabel.AutoSize = true;
+            reviewLabel.Location = new Point(4, 188);
+            reviewLabel.Name = "reviewLabel";
+            reviewLabel.Size = new Size(154, 32);
+            reviewLabel.TabIndex = 5;
+            reviewLabel.Text = "Review Score";
+            reviewLabel.TextAlign = ContentAlignment.MiddleRight;
             // 
             // dessertLabel
             // 
@@ -96,31 +104,23 @@
             dessertCombo.Size = new Size(251, 40);
             dessertCombo.TabIndex = 2;
             // 
-            // reviewLabel
+            // custLabel
             // 
-            reviewLabel.AutoSize = true;
-            reviewLabel.Location = new Point(4, 188);
-            reviewLabel.Name = "reviewLabel";
-            reviewLabel.Size = new Size(154, 32);
-            reviewLabel.TabIndex = 5;
-            reviewLabel.Text = "Review Score";
-            reviewLabel.TextAlign = ContentAlignment.MiddleRight;
+            custLabel.AutoSize = true;
+            custLabel.Location = new Point(41, 60);
+            custLabel.Name = "custLabel";
+            custLabel.Size = new Size(117, 32);
+            custLabel.TabIndex = 1;
+            custLabel.Text = "Customer";
+            custLabel.TextAlign = ContentAlignment.MiddleRight;
             // 
-            // reviewBox
+            // custCombo
             // 
-            reviewBox.Location = new Point(173, 185);
-            reviewBox.Name = "reviewBox";
-            reviewBox.Size = new Size(251, 39);
-            reviewBox.TabIndex = 6;
-            // 
-            // addReview
-            // 
-            addReview.Location = new Point(103, 274);
-            addReview.Name = "addReview";
-            addReview.Size = new Size(211, 67);
-            addReview.TabIndex = 7;
-            addReview.Text = "Add Review";
-            addReview.UseVisualStyleBackColor = true;
+            custCombo.FormattingEnabled = true;
+            custCombo.Location = new Point(173, 57);
+            custCombo.Name = "custCombo";
+            custCombo.Size = new Size(251, 40);
+            custCombo.TabIndex = 0;
             // 
             // dbGroup
             // 
@@ -133,15 +133,6 @@
             dbGroup.TabStop = false;
             dbGroup.Text = "Database";
             // 
-            // addCust
-            // 
-            addCust.Location = new Point(24, 57);
-            addCust.Name = "addCust";
-            addCust.Size = new Size(219, 40);
-            addCust.TabIndex = 9;
-            addCust.Text = "Add Customer";
-            addCust.UseVisualStyleBackColor = true;
-            // 
             // addDessert
             // 
             addDessert.Location = new Point(24, 122);
@@ -150,6 +141,17 @@
             addDessert.TabIndex = 10;
             addDessert.Text = "Add Dessert";
             addDessert.UseVisualStyleBackColor = true;
+            addDessert.Click += addDessert_Click;
+            // 
+            // addCust
+            // 
+            addCust.Location = new Point(24, 57);
+            addCust.Name = "addCust";
+            addCust.Size = new Size(219, 40);
+            addCust.TabIndex = 9;
+            addCust.Text = "Add Customer";
+            addCust.UseVisualStyleBackColor = true;
+            addCust.Click += addCust_Click;
             // 
             // exitButton
             // 

@@ -53,22 +53,22 @@
             custGroup.Controls.Add(nameLabel);
             custGroup.Location = new Point(12, 12);
             custGroup.Name = "custGroup";
-            custGroup.Size = new Size(421, 285);
+            custGroup.Size = new Size(488, 285);
             custGroup.TabIndex = 0;
             custGroup.TabStop = false;
             custGroup.Text = "Customer Info";
             // 
             // dobYear
             // 
-            dobYear.Location = new Point(306, 200);
-            dobYear.MaxLength = 2;
+            dobYear.Location = new Point(372, 200);
+            dobYear.MaxLength = 4;
             dobYear.Name = "dobYear";
             dobYear.Size = new Size(91, 39);
             dobYear.TabIndex = 7;
             // 
             // dobDay
             // 
-            dobDay.Location = new Point(256, 200);
+            dobDay.Location = new Point(322, 200);
             dobDay.MaxLength = 2;
             dobDay.Name = "dobDay";
             dobDay.Size = new Size(44, 39);
@@ -76,7 +76,7 @@
             // 
             // dobMonth
             // 
-            dobMonth.Location = new Point(205, 200);
+            dobMonth.Location = new Point(271, 200);
             dobMonth.MaxLength = 2;
             dobMonth.Name = "dobMonth";
             dobMonth.Size = new Size(45, 39);
@@ -85,7 +85,7 @@
             // dobLabel
             // 
             dobLabel.AutoSize = true;
-            dobLabel.Location = new Point(6, 203);
+            dobLabel.Location = new Point(16, 203);
             dobLabel.Name = "dobLabel";
             dobLabel.Size = new Size(193, 32);
             dobLabel.TabIndex = 4;
@@ -94,7 +94,7 @@
             // 
             // textBox1
             // 
-            textBox1.Location = new Point(117, 129);
+            textBox1.Location = new Point(183, 129);
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(280, 39);
             textBox1.TabIndex = 3;
@@ -102,7 +102,7 @@
             // emailLabel
             // 
             emailLabel.AutoSize = true;
-            emailLabel.Location = new Point(23, 132);
+            emailLabel.Location = new Point(52, 132);
             emailLabel.Name = "emailLabel";
             emailLabel.Size = new Size(71, 32);
             emailLabel.TabIndex = 2;
@@ -111,7 +111,7 @@
             // 
             // nameBox
             // 
-            nameBox.Location = new Point(117, 60);
+            nameBox.Location = new Point(183, 60);
             nameBox.Name = "nameBox";
             nameBox.Size = new Size(280, 39);
             nameBox.TabIndex = 1;
@@ -119,7 +119,7 @@
             // nameLabel
             // 
             nameLabel.AutoSize = true;
-            nameLabel.Location = new Point(16, 63);
+            nameLabel.Location = new Point(45, 63);
             nameLabel.Name = "nameLabel";
             nameLabel.Size = new Size(78, 32);
             nameLabel.TabIndex = 0;
@@ -128,7 +128,7 @@
             // 
             // custSubmit
             // 
-            custSubmit.Location = new Point(92, 315);
+            custSubmit.Location = new Point(128, 313);
             custSubmit.Name = "custSubmit";
             custSubmit.Size = new Size(254, 67);
             custSubmit.TabIndex = 0;
@@ -139,7 +139,7 @@
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(445, 399);
+            ClientSize = new Size(512, 399);
             Controls.Add(custSubmit);
             Controls.Add(custGroup);
             Name = "AddCustomer";

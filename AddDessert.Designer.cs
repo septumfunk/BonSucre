@@ -1,0 +1,143 @@
+﻿namespace BonSucre
+{
+    partial class AddDessert
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            dessertGroup = new GroupBox();
+            categBox = new TextBox();
+            categLabel = new Label();
+            priceBox = new TextBox();
+            priceLabel = new Label();
+            nameBox = new TextBox();
+            nameLabel = new Label();
+            dessertSubmit = new Button();
+            dessertGroup.SuspendLayout();
+            SuspendLayout();
+            // 
+            // dessertGroup
+            // 
+            dessertGroup.Controls.Add(categBox);
+            dessertGroup.Controls.Add(categLabel);
+            dessertGroup.Controls.Add(priceBox);
+            dessertGroup.Controls.Add(priceLabel);
+            dessertGroup.Controls.Add(nameBox);
+            dessertGroup.Controls.Add(nameLabel);
+            dessertGroup.Location = new Point(12, 12);
+            dessertGroup.Name = "dessertGroup";
+            dessertGroup.Size = new Size(484, 285);
+            dessertGroup.TabIndex = 0;
+            dessertGroup.TabStop = false;
+            dessertGroup.Text = "Dessert Info";
+            // 
+            // categBox
+            // 
+            categBox.Location = new Point(251, 200);
+            categBox.MaxLength = 2;
+            categBox.Name = "categBox";
+            categBox.Size = new Size(205, 39);
+            categBox.TabIndex = 5;
+            // 
+            // categLabel
+            // 
+            categLabel.AutoSize = true;
+            categLabel.Location = new Point(31, 203);
+            categLabel.Name = "categLabel";
+            categLabel.Size = new Size(110, 32);
+            categLabel.TabIndex = 4;
+            categLabel.Text = "Category";
+            categLabel.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // priceBox
+            // 
+            priceBox.Location = new Point(342, 129);
+            priceBox.Name = "priceBox";
+            priceBox.Size = new Size(114, 39);
+            priceBox.TabIndex = 3;
+            // 
+            // priceLabel
+            // 
+            priceLabel.AutoSize = true;
+            priceLabel.Location = new Point(70, 132);
+            priceLabel.Name = "priceLabel";
+            priceLabel.Size = new Size(65, 32);
+            priceLabel.TabIndex = 2;
+            priceLabel.Text = "Price";
+            priceLabel.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // nameBox
+            // 
+            nameBox.Location = new Point(169, 60);
+            nameBox.Name = "nameBox";
+            nameBox.Size = new Size(287, 39);
+            nameBox.TabIndex = 1;
+            // 
+            // nameLabel
+            // 
+            nameLabel.AutoSize = true;
+            nameLabel.Location = new Point(63, 63);
+            nameLabel.Name = "nameLabel";
+            nameLabel.Size = new Size(78, 32);
+            nameLabel.TabIndex = 0;
+            nameLabel.Text = "Name";
+            nameLabel.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // dessertSubmit
+            // 
+            dessertSubmit.Location = new Point(130, 314);
+            dessertSubmit.Name = "dessertSubmit";
+            dessertSubmit.Size = new Size(254, 67);
+            dessertSubmit.TabIndex = 0;
+            dessertSubmit.Text = "Submit";
+            dessertSubmit.UseVisualStyleBackColor = true;
+            // 
+            // AddDessert
+            // 
+            AutoScaleDimensions = new SizeF(13F, 32F);
+            AutoScaleMode = AutoScaleMode.Font;
+            ClientSize = new Size(508, 399);
+            Controls.Add(dessertSubmit);
+            Controls.Add(dessertGroup);
+            Name = "AddDessert";
+            Text = "Add Dessert";
+            dessertGroup.ResumeLayout(false);
+            dessertGroup.PerformLayout();
+            ResumeLayout(false);
+        }
+
+        #endregion
+
+        private GroupBox dessertGroup;
+        private Button dessertSubmit;
+        private TextBox nameBox;
+        private Label nameLabel;
+        private TextBox priceBox;
+        private Label priceLabel;
+        private TextBox categBox;
+        private Label categLabel;
+    }
+}
