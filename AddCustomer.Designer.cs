@@ -38,6 +38,8 @@
             nameBox = new TextBox();
             nameLabel = new Label();
             custSubmit = new Button();
+            existingLabel = new Label();
+            existingEntry = new ComboBox();
             custGroup.SuspendLayout();
             SuspendLayout();
             // 
@@ -51,7 +53,7 @@
             custGroup.Controls.Add(emailLabel);
             custGroup.Controls.Add(nameBox);
             custGroup.Controls.Add(nameLabel);
-            custGroup.Location = new Point(12, 12);
+            custGroup.Location = new Point(12, 63);
             custGroup.Name = "custGroup";
             custGroup.Size = new Size(488, 285);
             custGroup.TabIndex = 0;
@@ -130,7 +132,7 @@
             // 
             // custSubmit
             // 
-            custSubmit.Location = new Point(128, 313);
+            custSubmit.Location = new Point(128, 364);
             custSubmit.Name = "custSubmit";
             custSubmit.Size = new Size(254, 67);
             custSubmit.TabIndex = 0;
@@ -138,11 +140,31 @@
             custSubmit.UseVisualStyleBackColor = true;
             custSubmit.Click += custSubmit_Click;
             // 
+            // existingLabel
+            // 
+            existingLabel.AutoSize = true;
+            existingLabel.Location = new Point(40, 18);
+            existingLabel.Name = "existingLabel";
+            existingLabel.Size = new Size(95, 32);
+            existingLabel.TabIndex = 8;
+            existingLabel.Text = "Existing";
+            existingLabel.TextAlign = ContentAlignment.MiddleRight;
+            // 
+            // existingEntry
+            // 
+            existingEntry.FormattingEnabled = true;
+            existingEntry.Location = new Point(195, 15);
+            existingEntry.Name = "existingEntry";
+            existingEntry.Size = new Size(287, 40);
+            existingEntry.TabIndex = 7;
+            // 
             // AddCustomer
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(512, 399);
+            ClientSize = new Size(512, 443);
+            Controls.Add(existingLabel);
+            Controls.Add(existingEntry);
             Controls.Add(custSubmit);
             Controls.Add(custGroup);
             Name = "AddCustomer";
@@ -150,6 +172,7 @@
             custGroup.ResumeLayout(false);
             custGroup.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -164,5 +187,7 @@
         private Label dobLabel;
         private TextBox dobYear;
         private TextBox dobDay;
+        private Label existingLabel;
+        private ComboBox existingEntry;
     }
 }

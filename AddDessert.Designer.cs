@@ -36,6 +36,8 @@
             nameBox = new TextBox();
             nameLabel = new Label();
             dessertSubmit = new Button();
+            existingEntry = new ComboBox();
+            existingLabel = new Label();
             dessertGroup.SuspendLayout();
             SuspendLayout();
             // 
@@ -47,7 +49,7 @@
             dessertGroup.Controls.Add(priceLabel);
             dessertGroup.Controls.Add(nameBox);
             dessertGroup.Controls.Add(nameLabel);
-            dessertGroup.Location = new Point(12, 12);
+            dessertGroup.Location = new Point(12, 64);
             dessertGroup.Name = "dessertGroup";
             dessertGroup.Size = new Size(484, 285);
             dessertGroup.TabIndex = 0;
@@ -110,7 +112,7 @@
             // 
             // dessertSubmit
             // 
-            dessertSubmit.Location = new Point(130, 314);
+            dessertSubmit.Location = new Point(130, 366);
             dessertSubmit.Name = "dessertSubmit";
             dessertSubmit.Size = new Size(254, 67);
             dessertSubmit.TabIndex = 0;
@@ -118,11 +120,31 @@
             dessertSubmit.UseVisualStyleBackColor = true;
             dessertSubmit.Click += dessertSubmit_Click;
             // 
+            // existingEntry
+            // 
+            existingEntry.FormattingEnabled = true;
+            existingEntry.Location = new Point(181, 18);
+            existingEntry.Name = "existingEntry";
+            existingEntry.Size = new Size(287, 40);
+            existingEntry.TabIndex = 1;
+            // 
+            // existingLabel
+            // 
+            existingLabel.AutoSize = true;
+            existingLabel.Location = new Point(58, 21);
+            existingLabel.Name = "existingLabel";
+            existingLabel.Size = new Size(95, 32);
+            existingLabel.TabIndex = 6;
+            existingLabel.Text = "Existing";
+            existingLabel.TextAlign = ContentAlignment.MiddleRight;
+            // 
             // AddDessert
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(508, 399);
+            ClientSize = new Size(508, 445);
+            Controls.Add(existingLabel);
+            Controls.Add(existingEntry);
             Controls.Add(dessertSubmit);
             Controls.Add(dessertGroup);
             Name = "AddDessert";
@@ -130,6 +152,7 @@
             dessertGroup.ResumeLayout(false);
             dessertGroup.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -142,5 +165,7 @@
         private Label priceLabel;
         private TextBox categBox;
         private Label categLabel;
+        private ComboBox existingEntry;
+        private Label existingLabel;
     }
 }
