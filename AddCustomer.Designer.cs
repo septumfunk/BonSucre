@@ -92,10 +92,11 @@
             dobLabel.Text = "DOB (M/D/YYYY)";
             dobLabel.TextAlign = ContentAlignment.MiddleRight;
             // 
-            // textBox1
+            // emailBox
             // 
             emailBox.Location = new Point(183, 129);
-            emailBox.Name = "textBox1";
+            emailBox.MaxLength = 100;
+            emailBox.Name = "emailBox";
             emailBox.Size = new Size(280, 39);
             emailBox.TabIndex = 3;
             // 
@@ -112,6 +113,7 @@
             // nameBox
             // 
             nameBox.Location = new Point(183, 60);
+            nameBox.MaxLength = 100;
             nameBox.Name = "nameBox";
             nameBox.Size = new Size(280, 39);
             nameBox.TabIndex = 1;

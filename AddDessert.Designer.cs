@@ -57,7 +57,7 @@
             // categBox
             // 
             categBox.Location = new Point(251, 200);
-            categBox.MaxLength = 2;
+            categBox.MaxLength = 100;
             categBox.Name = "categBox";
             categBox.Size = new Size(205, 39);
             categBox.TabIndex = 5;
@@ -75,6 +75,7 @@
             // priceBox
             // 
             priceBox.Location = new Point(342, 129);
+            priceBox.MaxLength = 16;
             priceBox.Name = "priceBox";
             priceBox.Size = new Size(114, 39);
             priceBox.TabIndex = 3;
@@ -92,6 +93,7 @@
             // nameBox
             // 
             nameBox.Location = new Point(169, 60);
+            nameBox.MaxLength = 100;
             nameBox.Name = "nameBox";
             nameBox.Size = new Size(287, 39);
             nameBox.TabIndex = 1;
