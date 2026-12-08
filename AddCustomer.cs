@@ -56,7 +56,7 @@ namespace BonSucre
                 return;
             }
 
-            CustomerDB.AddCustomer(new DbStructure
+            CustomerDB.AddCustomer(new Customer
             {
                 Name = nameBox.Text,
                 Email = emailBox.Text,

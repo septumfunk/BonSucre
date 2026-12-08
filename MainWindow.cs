@@ -12,8 +12,8 @@ namespace BonSucre
         private void LoadCombos()
         {
             custCombo.DataSource = CustomerDB.GetAllCustomers();
-            custCombo.DisplayMember = nameof(DbStructure.Name);
-            custCombo.ValueMember = nameof(DbStructure.CustomerId);
+            custCombo.DisplayMember = nameof(Customer.Name);
+            custCombo.ValueMember = nameof(Customer.CustomerId);
 
             dessertCombo.DataSource = DessertDB.GetAllDesserts();
             dessertCombo.DisplayMember = nameof(Dessert.Name);
@@ -22,7 +22,7 @@ namespace BonSucre
 
         private void addReview_Click(object? sender, EventArgs e)
         {
-            if (custCombo.SelectedItem is not DbStructure customer
+            if (custCombo.SelectedItem is not Customer customer
                 || dessertCombo.SelectedItem is not Dessert dessert)
                 return;
 

@@ -14,7 +14,7 @@ namespace BonSucre
 
     public static class CustomerDB
     {
-        public static void AddCustomer(DbStructure customer)
+        public static void AddCustomer(Customer customer)
         {
             using var conn = BonSucreDB.GetConnection();
             using var cmd = new SqlCommand(
@@ -26,9 +26,9 @@ namespace BonSucre
             cmd.ExecuteNonQuery();
         }
 
-        public static List<DbStructure> GetAllCustomers()
+        public static List<Customer> GetAllCustomers()
         {
-            var customers = new List<DbStructure>();
+            var customers = new List<Customer>();
             using var conn = BonSucreDB.GetConnection();
             using var cmd = new SqlCommand(
                 "SELECT CustomerId, Name, Email, DateOfBirth FROM Customers ORDER BY Name", conn);
@@ -36,7 +36,7 @@ namespace BonSucre
             using var reader = cmd.ExecuteReader();
             while (reader.Read())
             {
-                customers.Add(new DbStructure
+                customers.Add(new Customer
                 {
                     CustomerId = reader.GetInt32(0),
                     Name = reader.GetString(1),
