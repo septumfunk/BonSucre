@@ -48,7 +48,7 @@ namespace BonSucre
         }
     }
 
-    public static class DbConnect
+    public static class DessertDB
     {
         public static void AddDessert(Dessert dessert)
         {

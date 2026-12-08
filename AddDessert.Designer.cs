@@ -114,6 +114,7 @@
             dessertSubmit.TabIndex = 0;
             dessertSubmit.Text = "Submit";
             dessertSubmit.UseVisualStyleBackColor = true;
+            dessertSubmit.Click += dessertSubmit_Click;
             // 
             // AddDessert
             // 

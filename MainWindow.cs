@@ -15,7 +15,7 @@ namespace BonSucre
             custCombo.DisplayMember = nameof(DbStructure.Name);
             custCombo.ValueMember = nameof(DbStructure.CustomerId);
 
-            dessertCombo.DataSource = DbConnect.GetAllDesserts();
+            dessertCombo.DataSource = DessertDB.GetAllDesserts();
             dessertCombo.DisplayMember = nameof(Dessert.Name);
             dessertCombo.ValueMember = nameof(Dessert.DessertId);
         }

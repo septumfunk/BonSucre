@@ -64,7 +64,11 @@ namespace BonSucre
             });
 
             MessageBox.Show("Customer added successfully!", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            Close();
+            nameBox.Clear();
+            emailBox.Clear();
+            dobMonth.Clear();
+            dobDay.Clear();
+            dobYear.Clear();
         }
     }
 }
