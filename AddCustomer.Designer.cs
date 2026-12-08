@@ -33,7 +33,7 @@
             dobDay = new TextBox();
             dobMonth = new TextBox();
             dobLabel = new Label();
-            textBox1 = new TextBox();
+            emailBox = new TextBox();
             emailLabel = new Label();
             nameBox = new TextBox();
             nameLabel = new Label();
@@ -47,7 +47,7 @@
             custGroup.Controls.Add(dobDay);
             custGroup.Controls.Add(dobMonth);
             custGroup.Controls.Add(dobLabel);
-            custGroup.Controls.Add(textBox1);
+            custGroup.Controls.Add(emailBox);
             custGroup.Controls.Add(emailLabel);
             custGroup.Controls.Add(nameBox);
             custGroup.Controls.Add(nameLabel);
@@ -94,10 +94,10 @@
             // 
             // textBox1
             // 
-            textBox1.Location = new Point(183, 129);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(280, 39);
-            textBox1.TabIndex = 3;
+            emailBox.Location = new Point(183, 129);
+            emailBox.Name = "textBox1";
+            emailBox.Size = new Size(280, 39);
+            emailBox.TabIndex = 3;
             // 
             // emailLabel
             // 
@@ -134,6 +134,7 @@
             custSubmit.TabIndex = 0;
             custSubmit.Text = "Submit";
             custSubmit.UseVisualStyleBackColor = true;
+            custSubmit.Click += custSubmit_Click;
             // 
             // AddCustomer
             // 
@@ -155,7 +156,7 @@
         private Button custSubmit;
         private TextBox nameBox;
         private Label nameLabel;
-        private TextBox textBox1;
+        private TextBox emailBox;
         private Label emailLabel;
         private TextBox dobMonth;
         private Label dobLabel;
